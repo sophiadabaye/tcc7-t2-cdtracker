@@ -15,5 +15,5 @@ export const getProofContract = async() => {
     if(!contractAddress) {
         throw new Error("Contract address not set in .env");
     }
-    return new ethers. Contract (contractAddress, ProofStorageABI.abi, signer);
+    return new ethers.Contract(contractAddress, ProofStorageABI.abi, signer);
 };
