@@ -122,6 +122,36 @@ contract DonationTrackerTest is Test {
         assertEq(tracker.getTotalRaised(), amount);
     }
 
+    function test_IsGoalReachedFalseBeforeGoal() public {
+        vm.prank(donor1);
+        tracker.donate{value: 10 ether}();
+
+        assertFalse(tracker.isGoalReached());
+    }
+
+    function test_IsGoalReachedTrueAtOrAboveGoal() public {
+        vm.deal(donor1, 60 ether);
+        vm.prank(donor1);
+        tracker.donate{value: 50 ether}();
+
+        assertTrue(tracker.isGoalReached());
+    }
+
+    function test_RemainingAmountCalculatesCorrectly() public {
+        vm.prank(donor1);
+        tracker.donate{value: 10 ether}();
+
+        assertEq(tracker.remainingAmount(), 40 ether);
+    }
+
+    function test_RemainingAmountZeroWhenExceeded() public {
+        vm.deal(donor1, 60 ether);
+        vm.prank(donor1);
+        tracker.donate{value: 60 ether}();
+
+        assertEq(tracker.remainingAmount(), 0);
+    }
+
     function test_DonateRevertsOnZeroValue() public {
         vm.prank(donor1);
         vm.expectRevert(DonationTracker.ZeroDonation.selector);
