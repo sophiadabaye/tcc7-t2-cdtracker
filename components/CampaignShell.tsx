@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { ethers } from "ethers";
 import WalletConnect from "@/components/WalletConnect";
 import DonationForm from "@/components/DonationForm";
 import DonationHistory from "@/components/DonationHistory";
 import CampaignProgress from "@/components/CampaignProgress";
 import CampaignStats from "@/components/CampaignStats";
+import { getDonationTrackerContract } from "@/lib/contract";
 
 type PaymentRecord = {
   id: string;
@@ -24,7 +26,9 @@ export default function CampaignShell({ showHistory = true }: CampaignShellProps
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const campaignGoal = 50;
+  const [campaignGoal, setCampaignGoal] = useState(0);
+  const [totalRaised, setTotalRaised] = useState(0);
+  const [donorCount, setDonorCount] = useState(0);
 
   const loadPayments = async () => {
     setLoading(true);
@@ -41,19 +45,39 @@ export default function CampaignShell({ showHistory = true }: CampaignShellProps
     }
   };
 
+  const loadCampaignMetrics = async () => {
+    try {
+      const contract = await getDonationTrackerContract();
+      const [goal, raised, donors] = await Promise.all([
+        contract.getGoal(),
+        contract.getTotalRaised(),
+        contract.getDonorCount(),
+      ]);
+
+      setCampaignGoal(Number(ethers.formatEther(goal)));
+      setTotalRaised(Number(ethers.formatEther(raised)));
+      setDonorCount(Number(donors));
+    } catch (err) {
+      console.error("Unable to load campaign metrics", err);
+    }
+  };
+
   useEffect(() => {
-    loadPayments();
+    void loadPayments();
+    void loadCampaignMetrics();
   }, []);
 
-  const totalRaised = useMemo(
+  const paymentTotalRaised = useMemo(
     () => payments.reduce((sum, payment) => sum + payment.amount, 0),
     [payments]
   );
 
-  const donorCount = useMemo(() => new Set(payments.map((payment) => payment.reference)).size, [payments]);
+  const displayedTotalRaised = totalRaised > 0 ? totalRaised : paymentTotalRaised;
+  const displayedDonorCount = donorCount > 0 ? donorCount : payments.length;
 
   const handleDonationSuccess = async () => {
     await loadPayments();
+    await loadCampaignMetrics();
   };
 
   return (
@@ -71,8 +95,8 @@ export default function CampaignShell({ showHistory = true }: CampaignShellProps
 
       <div className="grid gap-8 xl:grid-cols-[1.3fr_0.9fr]">
         <div className="space-y-6">
-          <CampaignProgress totalRaised={totalRaised} goal={campaignGoal} />
-          <CampaignStats totalRaised={totalRaised} donorCount={donorCount} paymentCount={payments.length} />
+          <CampaignProgress totalRaised={displayedTotalRaised} goal={campaignGoal || 50} />
+          <CampaignStats totalRaised={displayedTotalRaised} donorCount={displayedDonorCount} paymentCount={payments.length} />
           <DonationForm
             address={address}
             onWalletConnected={setAddress}

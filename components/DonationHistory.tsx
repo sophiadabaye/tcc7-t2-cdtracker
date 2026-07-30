@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-
 type PaymentRecord = {
   id: string;
   amount: number;
@@ -17,50 +15,19 @@ type DonationHistoryProps = {
 };
 
 export default function DonationHistory({
-  payments: paymentsProp,
-  loading: loadingProp,
-  error: errorProp,
+  payments = [],
+  loading = false,
+  error = "",
 }: DonationHistoryProps) {
-  const [payments, setPayments] = useState<PaymentRecord[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  const externalData = paymentsProp !== undefined;
-  const enabled = externalData ? false : true;
-
-  useEffect(() => {
-    if (!enabled) return;
-
-    const loadPayments = async () => {
-      setLoading(true);
-      try {
-        const res = await fetch("/api/payments");
-        if (!res.ok) throw new Error("Failed to load payments");
-        const data = await res.json();
-        setPayments(data || []);
-      } catch (err) {
-        setError(String(err));
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadPayments();
-  }, [enabled]);
-
-  const displayedPayments = externalData ? paymentsProp! : payments;
-  const displayedLoading = externalData ? loadingProp ?? false : loading;
-  const displayedError = externalData ? errorProp ?? "" : error;
-
-  if (displayedLoading) {
+  if (loading) {
     return <p>Loading donation history...</p>;
   }
 
-  if (displayedError) {
-    return <p className="text-red-600">{displayedError}</p>;
+  if (error) {
+    return <p className="text-red-600">{error}</p>;
   }
 
-  if (!displayedPayments.length) {
+  if (!payments.length) {
     return <p>No donations have been recorded yet.</p>;
   }
 
@@ -77,7 +44,7 @@ export default function DonationHistory({
           </tr>
         </thead>
         <tbody>
-          {displayedPayments.map((payment) => (
+          {payments.map((payment) => (
             <tr key={payment.id} className="border-b border-slate-100">
               <td className="py-3 font-medium">{payment.amount.toFixed(4)}</td>
               <td className="py-3 break-all">{payment.reference}</td>

@@ -39,13 +39,13 @@ That installs all dependencies listed in `package.json`.
 Create a `.env` file in the project root if one does not already exist.
 
 Important frontend environment variables:
-- `NEXT_PUBLIC_PROOF_ADDRESS` – Optional contract address used by `components/DonationForm.tsx` and `lib/contract.ts` to store proof hashes on chain.
+- `NEXT_PUBLIC_DONATION_TRACKER_ADDRESS` – Optional DonationTracker contract address used by `components/DonationForm.tsx` and `lib/contract.ts` to interact with the donation tracker contract.
 - `NEXT_PUBLIC_DONATION_ADDRESS` – Default charity address used in `components/DonationForm.tsx`.
 
 Example `.env` entries:
 
 ```env
-NEXT_PUBLIC_PROOF_ADDRESS=0x...
+NEXT_PUBLIC_DONATION_TRACKER_ADDRESS=0x...
 NEXT_PUBLIC_DONATION_ADDRESS=0x...
 ```
 
@@ -69,9 +69,9 @@ http://localhost:3000
 6. Additional configuration needed before development
 -----------------------------------------------------
 - If you want Ethereum wallet functionality, install MetaMask in your browser.
-- If you want proof storage on chain, set `NEXT_PUBLIC_PROOF_ADDRESS` to the deployed contract address.
+- If you want to connect to the DonationTracker contract, set `NEXT_PUBLIC_DONATION_TRACKER_ADDRESS` to the deployed contract address.
 - If you want a default charity address pre-filled in the donation form, set `NEXT_PUBLIC_DONATION_ADDRESS`.
-- Confirm that `contracts/out/ProofStorage.sol/ProofStorage.json` exists if you are interacting with the proof contract.
+- Confirm that `contracts/out/DonationTracker.sol/DonationTracker.json` exists if you are interacting with the DonationTracker contract.
 
 Frontend file areas to modify
 -----------------------------
