@@ -61,7 +61,7 @@ export default function CampaignShell({ showHistory = true }: CampaignShellProps
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-8">
         <div>
           <p className="text-sm uppercase tracking-[0.3em] text-cyan-500">Campaign page</p>
-          <h1 className="text-3xl font-bold text-slate-950">Help fund clean water access</h1>
+          <h1 className="text-3xl font-bold text-slate-100">Help fund clean water access</h1>
           <p className="mt-3 max-w-2xl text-slate-600">
             Donate securely with your wallet, track campaign progress, and review donation history in real time.
           </p>

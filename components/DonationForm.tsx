@@ -1,92 +1,68 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { connectWallet } from "@/lib/web3";
 import { ethers } from "ethers";
-import { getProofContract } from "@/lib/contract";
+import { getDonationWriteContract } from "@/lib/contract";
 
-type DonationFormProps = {
-  address?: string;
-  onWalletConnected?: (address: string) => void;
-  onDonationSuccess?: () => void;
-};
 
-export default function DonationForm({
-  address: externalAddress = "",
-  onWalletConnected,
-  onDonationSuccess,
-}: DonationFormProps) {
-  const [address, setAddress] = useState(externalAddress);
-  const [amount, setAmount] = useState("0.01");
-  const [charity, setCharity] = useState(
-    process.env.NEXT_PUBLIC_DONATION_ADDRESS || ""
-  );
+export default function DonationForm() {
+
+  const [walletAddress, setWalletAddress] = useState("");
+  const [amount, setAmount] = useState("");
+  const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("");
+
+
+
+  const [charity, setCharity] = useState("");
+ 
   const [saved, setSaved] = useState(false);
 
-  useEffect(() => {
-    setAddress(externalAddress);
-  }, [externalAddress]);
+
 
   const handleConnect = async () => {
     try {
-      const res = await connectWallet();
-      setAddress(res.address);
-      onWalletConnected?.(res.address);
-      setStatus("");
-    } catch (e) {
-      setStatus(String(e));
+      const {address} = await connectWallet();
+      setWalletAddress(address)
+      setCharity(address)
+    } catch (error) {
+      console.log(error);
+      alert('failed to connect to wallet');
     }
   };
 
-  const handleDonate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSaved(false);
-
-    try {
-      if (!charity) {
-        throw new Error("Please enter a charity address.");
+  const handleDeposit = async () => {
+    try{
+      if (!amount || Number(amount) <= 0) {
+        alert("a valid ETH amount");
+        return;
       }
+      setLoading(true);
+      setStatus("Connecting to contract...");
 
-      setStatus("Sending transaction...");
-      const { signer } = await connectWallet();
-      const tx = await signer.sendTransaction({
-        to: charity,
+      const contract = await getDonationWriteContract();
+      setStatus("Waiting for wallet to confirmation...");
+
+      const tx = await contract.donate({
         value: ethers.parseEther(amount),
       });
+      setStatus("Transaction submitted...");
 
       await tx.wait();
-      setStatus(`Donation sent: ${tx.hash}`);
-
-      let proofHash = null;
-      const proofAddress = process.env.NEXT_PUBLIC_PROOF_ADDRESS;
-      if (proofAddress) {
-        setStatus((p) => p + " — storing proof...");
-        const contract = await getProofContract();
-        const hash = ethers.keccak256(ethers.toUtf8Bytes(tx.hash));
-        proofHash = hash;
-        const tx2 = await contract.storeProof(hash);
-        await tx2.wait();
-        setStatus((p) => p + " proof stored.");
-      }
-
-      await fetch("/api/payments", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          amount: Number(amount),
-          reference: tx.hash,
-          hashProof: proofHash,
-          wallet: address || undefined,
-        }),
-      });
-
-      setSaved(true);
-      onDonationSuccess?.();
-    } catch (err) {
-      setStatus(String(err));
+      setStatus("Deposit successful");
+      setAmount("");
+      } catch (error:any) {
+      console.error(error);
+      if (error.shortMessage){
+        setStatus(error.shortMessage);
+      } else {
+    setStatus("Transaction failed.");}
+  } finally {
+    setLoading(false);      
     }
-  };
+
+  }
 
   return (
     <div className="rounded-3xl border border-slate-200 bg-white/90 p-8 shadow-lg shadow-slate-200/20 backdrop-blur-sm">
@@ -97,42 +73,77 @@ export default function DonationForm({
         </p>
       </div>
 
-      {!address && (
+      {!walletAddress && (
         <button
           onClick={handleConnect}
           className="mb-4 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
         >
-          Connect Wallet
+          Connect Wallet 
         </button>
-      )}
+      )
+    }
 
-      <form onSubmit={handleDonate} className="space-y-4">
+      <form className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700">Charity address</label>
+          <label className="block text-sm font-medium text-slate-700">Donating from:</label>
           <input
             value={charity}
             onChange={(e) => setCharity(e.target.value)}
-            className="mt-2 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-cyan-500 focus:outline-none"
+            className="mt-2 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-cyan-500 text-black focus:outline-none"
             placeholder="0x1234..."
           />
         </div>
         <div>
           <label className="block text-sm font-medium text-slate-700">Amount (ETH)</label>
           <input
+          type="number"
+          step="0.0001"
+          min="0"
+          placeholder="0.01"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="mt-2 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-cyan-500 focus:outline-none"
+            className="mt-2 w-full rounded-2xl border border-slate-300 text-black bg-slate-50 px-4 py-3 focus:border-cyan-500 focus:outline-none"
           />
         </div>
         <button
-          type="submit"
-          className="w-full rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+        onClick={handleDeposit}
+          disabled={loading}
+          type="button"
+          className="w-full rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:bg-gray-400 disabled:text-white"
         >
-          Donate now
+          {loading ? "Donating..." : "Donate"}
         </button>
         {status && <p className="text-sm text-slate-700">{status}</p>}
         {saved && <p className="text-sm text-green-700">Donation recorded successfully.</p>}
       </form>
+
+      {(walletAddress === "00x928995c900e35cb8DE4a68a06d9a4c1E9CbcF187") && (
+
+        <div className="py-10">
+          <label className="block text-sm font-medium text-slate-700">Withdrawal Amount (ETH)</label>
+          <input
+          type="number"
+          step="0.0001"
+          min="0"
+          placeholder="0.01"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            className="mt-2 w-full rounded-2xl border border-slate-300 text-black bg-slate-50 px-4 py-3 focus:border-cyan-500 focus:outline-none"
+          />
+
+          <button
+          // onClick={handleWithdraw}
+          disabled={loading}
+          type="button"
+          className="w-full rounded-full bg-green-500 px-5 py-3 text-sm font-semibold text-slate-950 mt-6 transition hover:bg-green-300 disabled:bg-gray-400 disabled:text-white"
+        >
+          Withdraw 
+        </button>
+
+        </div>
+        
+      )
+    }
     </div>
   );
 }
