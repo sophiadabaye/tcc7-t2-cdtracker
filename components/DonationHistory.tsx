@@ -10,6 +10,8 @@ interface Transaction{
   user: string;
   amount: string;
   txHash: string;
+  blockNumber: number;
+  logIndex: number;
 }
 
 
@@ -51,9 +53,11 @@ export default function DonationHistory() {
           const event = log as EventLog;
           history.push({
             type: 'Deposit',
-            user: event.args.user,
+            user: event.args.donor,
             amount: ethers.formatEther(event.args.amount),
             txHash: event.transactionHash,
+            blockNumber: event.blockNumber,
+            logIndex: event.index,
           });
         }
         //withdrawal
@@ -61,30 +65,44 @@ export default function DonationHistory() {
           const event = log as EventLog;
           history.push({
             type: "withdraw",
-            user: event.args.user,
+            user: event.args.to,
             amount: ethers.formatEther(event.args.amount),
             txHash: event.transactionHash, 
+            blockNumber: event.blockNumber,
+            logIndex: event.index,
           });
         }
-        history.sort((a,b) => b.txHash.localeCompare(a.txHash));
-        setTransactions(history);
+
+        history.sort((a, b) => b.blockNumber - a.blockNumber || b.logIndex - a.logIndex);
+        setTransactions(history.slice(0, 5));
 
         //Listen for new deposits
-        contract.on("DonationReceived", (user, amount, event) => {
+        contract.on("DonationReceived", (user, amount, timestamp, event) => {
           setTransactions((prev) => [
             {
-              type: "Deposit", user, amount: ethers.formatEther(amount), txHash: event.log.transactionHash
+              type: "Deposit" as const,
+              user,
+              amount: ethers.formatEther(amount),
+              txHash: event.log.transactionHash,
+              blockNumber: event.log.blockNumber,
+              logIndex: event.log.index,
             },
-          ...prev, ]);
+          ...prev, ].slice(0, 5));
         });
+
+
         // Listen for new withdrawals
-        contract.on ("withdrawal", (user, amount, event) => {
+        contract.on ("Withdrawal", (user, amount, timestamp, event) => {
           setTransactions((prev)=> [
             {
-              type: "withdraw", user, amount: ethers.formatEther(amount),
+              type: "withdraw" as const,
+              user,
+              amount: ethers.formatEther(amount),
               txHash: event.log.transactionHash,
+              blockNumber: event.log.blockNumber,
+              logIndex: event.log.index,
             },
-          ...prev, ]);
+          ...prev, ] .slice(0, 5));
         });
       } catch (err) {
         console.error(err);
@@ -104,7 +122,7 @@ export default function DonationHistory() {
 
 
   return (
-    <div className="overflow-x-auto rounded border border-slate-200 bg-white p-4 shadow-sm text-black">
+    <div className="overflow-x-auto rounded-3xl bg-white/90 border border-slate-200 bg-white p-4 shadow-sm text-black">
       <h2 className="text-lg font-semibold mb-4">Donation history</h2>
       {loading ? (<p>Loading transactions...</p>)
     :
@@ -125,28 +143,7 @@ export default function DonationHistory() {
       </div>
     )
     }
-      {/* <table className="min-w-full text-left text-sm">
-        <thead>
-          <tr className="border-b border-slate-200">
-            <th className="py-2">Amount (ETH)</th>
-            <th className="py-2">Tx hash</th>
-            <th className="py-2">Type</th>
-            <th className="py-2">User</th>
-          </tr>
-        </thead>
-        <tbody>
-          {displayedPayments.map((payment) => (
-            <tr key={payment.id} className="border-b border-slate-100">
-              <td className="py-3 font-medium">{payment.amount.toFixed(4)}</td>
-              <td className="py-3 break-all">{payment.reference}</td>
-              <td className="py-3">{payment.hashProof ?? "-"}</td>
-              <td className="py-3 text-slate-600">
-                {new Date(payment.createdAt).toLocaleString()}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table> */}
+
     </div>
   );
 }

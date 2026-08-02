@@ -1,60 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
 import WalletConnect from "@/components/WalletConnect";
 import DonationForm from "@/components/DonationForm";
 import DonationHistory from "@/components/DonationHistory";
 import CampaignProgress from "@/components/CampaignProgress";
 import CampaignStats from "@/components/CampaignStats";
 
-type PaymentRecord = {
-  id: string;
-  amount: number;
-  reference: string;
-  hashProof: string | null;
-  createdAt: string;
-};
 
-type CampaignShellProps = {
-  showHistory?: boolean;
-};
 
-export default function CampaignShell({ showHistory = true }: CampaignShellProps) {
-  const [address, setAddress] = useState("");
-  const [payments, setPayments] = useState<PaymentRecord[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const campaignGoal = 50;
-
-  const loadPayments = async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const res = await fetch("/api/payments");
-      if (!res.ok) throw new Error("Unable to load donations");
-      const data = await res.json();
-      setPayments(data || []);
-    } catch (err) {
-      setError(String(err));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadPayments();
-  }, []);
-
-  const totalRaised = useMemo(
-    () => payments.reduce((sum, payment) => sum + payment.amount, 0),
-    [payments]
-  );
-
-  const donorCount = useMemo(() => new Set(payments.map((payment) => payment.reference)).size, [payments]);
-
-  const handleDonationSuccess = async () => {
-    await loadPayments();
-  };
+export default function CampaignShell() {
 
   return (
     <div className="p-8">
@@ -66,21 +20,19 @@ export default function CampaignShell({ showHistory = true }: CampaignShellProps
             Donate securely with your wallet, track campaign progress, and review donation history in real time.
           </p>
         </div>
-        <WalletConnect address={address} onConnect={setAddress} onDisconnect={() => setAddress("")} />
+        <WalletConnect  />
       </div>
 
       <div className="grid gap-8 xl:grid-cols-[1.3fr_0.9fr]">
         <div className="space-y-6">
-          <CampaignProgress totalRaised={totalRaised} goal={campaignGoal} />
-          <CampaignStats totalRaised={totalRaised} donorCount={donorCount} paymentCount={payments.length} />
+          <CampaignProgress />
+          <CampaignStats  />
           <DonationForm
-            address={address}
-            onWalletConnected={setAddress}
-            onDonationSuccess={handleDonationSuccess}
+
           />
         </div>
 
-        {showHistory && (
+        {(
           <div className="space-y-6">
             <div className="rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-sm">
               <h2 className="text-lg font-semibold text-slate-900">Campaign summary</h2>
@@ -88,7 +40,7 @@ export default function CampaignShell({ showHistory = true }: CampaignShellProps
                 This campaign is designed to deliver clean water and sanitation support to underserved communities.
               </p>
             </div>
-            <DonationHistory payments={payments} loading={loading} error={error} />
+            <DonationHistory  />
           </div>
         )}
       </div>

@@ -73,7 +73,7 @@ export default function WalletConnect() {
           onClick={handleDisconnect}
           className="bg-red-600 text-white px-4 py-2 rounded"
         >
-          Disconnect ({address.slice(0, 6)}...{address.slice(-3)})
+          Disconnect ({address.slice(0, 6)}...{address.slice(-4)})
         </button>
         ) 
         : 
