@@ -105,7 +105,7 @@ export default function DonationForm({
       <div className="mb-6">
         <h2 className="text-xl font-semibold text-slate-900">Donate to the campaign</h2>
         <p className="mt-2 text-sm text-slate-500">
-          Connect your wallet, confirm the donation in MetaMask, and record it on the DonationTracker contract.
+          Connect your wallet, confirm the donation in MetaMask, and make your support visible and verifiable to everyone.
         </p>
       </div>
 

@@ -28,7 +28,11 @@ export default function DonationHistory({
   }
 
   if (!payments.length) {
-    return <p>No donations have been recorded yet.</p>;
+    return (
+      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+        Be the first donor to support this campaign.
+      </div>
+    );
   }
 
   return (

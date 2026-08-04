@@ -84,10 +84,10 @@ export default function CampaignShell({ showHistory = true }: CampaignShellProps
     <div className="p-8">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-8">
         <div>
-          <p className="text-sm uppercase tracking-[0.3em] text-cyan-500">Campaign page</p>
+          <p className="text-sm uppercase tracking-[0.3em] text-cyan-500">ImpactLedger Campaign</p>
           <h1 className="text-3xl font-bold text-slate-950">Help fund clean water access</h1>
           <p className="mt-3 max-w-2xl text-slate-600">
-            Donate securely with your wallet, track campaign progress, and review donation history in real time.
+            Your support can help bring safe water and sanitation to communities that need it most.
           </p>
         </div>
         <WalletConnect address={address} onConnect={setAddress} onDisconnect={() => setAddress("")} />
@@ -109,7 +109,7 @@ export default function CampaignShell({ showHistory = true }: CampaignShellProps
             <div className="rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-sm">
               <h2 className="text-lg font-semibold text-slate-900">Campaign summary</h2>
               <p className="mt-3 text-slate-600">
-                This campaign is designed to deliver clean water and sanitation support to underserved communities.
+                Every contribution is visible and publicly verifiable, so supporters can follow the impact from start to finish.
               </p>
             </div>
             <DonationHistory payments={payments} loading={loading} error={error} />
