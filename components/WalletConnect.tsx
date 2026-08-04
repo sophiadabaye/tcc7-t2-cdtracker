@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { connectWallet } from "@/lib/web3";
 
 type WalletConnectProps = {
@@ -10,24 +10,26 @@ type WalletConnectProps = {
 };
 
 export default function WalletConnect({
-  address: externalAddress = "",
+  address: externalAddress,
   onConnect,
   onDisconnect,
 }: WalletConnectProps) {
-  const [address, setAddress] = useState(externalAddress);
-
-  useEffect(() => {
-    setAddress(externalAddress || "");
-  }, [externalAddress]);
+  const isControlled = externalAddress !== undefined;
+  const [internalAddress, setInternalAddress] = useState(externalAddress ?? "");
+  const address = isControlled ? externalAddress : internalAddress;
 
   const handleConnect = async () => {
     const { address } = await connectWallet();
-    setAddress(address);
+    if (!isControlled) {
+      setInternalAddress(address);
+    }
     onConnect?.(address);
   };
 
   const handleDisconnect = () => {
-    setAddress("");
+    if (!isControlled) {
+      setInternalAddress("");
+    }
     onDisconnect?.();
   };
 
