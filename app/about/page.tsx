@@ -58,9 +58,9 @@ export default function AboutPage() {
     <main className="min-h-screen py-20 px-6 bg-slate-900 text-slate-100">
       <div className="mx-auto max-w-4xl">
         <section className="mb-10 rounded-lg bg-slate-800/60 p-8 shadow ring-1 ring-white/5">
-          <h1 className="text-3xl font-semibold mb-3">About Donation Tracker</h1>
+          <h1 className="text-3xl font-semibold mb-3">About ImpactLedger</h1>
           <p className="text-slate-300">
-            Donation Tracker is a decentralized application that brings transparency and
+            ImpactLedger is a decentralized application that brings transparency and
             accountability to charitable fundraising. Every donation is securely recorded on the
             Ethereum blockchain, allowing donors to verify their contributions and track campaign
             progress in real time.
@@ -68,10 +68,10 @@ export default function AboutPage() {
         </section>
 
         <section className="mb-10 rounded-lg bg-slate-800/60 p-8 shadow ring-1 ring-white/5">
-          <h2 className="text-2xl font-semibold mb-3">Why Donation Tracker?</h2>
+          <h2 className="text-2xl font-semibold mb-3">Why ImpactLedger?</h2>
           <p className="text-slate-300">
             Traditional fundraising platforms often provide limited visibility into how donations
-            are tracked. Donation Tracker solves this by creating a transparent, immutable, and
+            are tracked. ImpactLedger solves this by creating a transparent, immutable, and
             publicly verifiable record of every contribution.
           </p>
         </section>
