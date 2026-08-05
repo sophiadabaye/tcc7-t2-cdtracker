@@ -49,6 +49,12 @@ export default function DonationForm({
     }
   };
 
+  const donationAddress =
+    process.env.NEXT_PUBLIC_DONATION_ADDRESS ||
+    process.env.NEXT_PUBLIC_DONATION_TRACKER_ADDRESS ||
+    process.env.NEXT_PUBLIC_PROOF_ADDRESS ||
+    "Not configured";
+
   const handleDonate = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaved(false);
@@ -65,12 +71,19 @@ export default function DonationForm({
 
     try {
       setPending(true);
-      setStatus({ type: "info", message: "Requesting MetaMask confirmation..." });
-      const { signer } = await connectWallet();
-      const contract = await getDonationTrackerContract(signer);
-      const tx = await contract.donate({ value: ethers.parseEther(amount) });
+      setStatus({ type: "info", message: "Connecting to your wallet and preparing the transaction..." });
 
-      setStatus({ type: "info", message: "Transaction submitted. Waiting for confirmation..." });
+      const wallet = await connectWallet();
+      const connectedAddress = wallet.address;
+      setAddress(connectedAddress);
+      onWalletConnected?.(connectedAddress);
+
+      const contract = await getDonationTrackerContract(wallet.signer);
+      setStatus({ type: "info", message: "Please confirm the transaction in your wallet." });
+
+      const tx = await contract.donate({ value: ethers.parseEther(amount) });
+      setStatus({ type: "info", message: "Transaction submitted. Waiting for confirmation on Sepolia..." });
+
       await tx.wait();
 
       const response = await fetch("/api/payments", {
@@ -80,7 +93,7 @@ export default function DonationForm({
           amount: Number(amount),
           reference: tx.hash,
           hashProof: ethers.keccak256(ethers.toUtf8Bytes(tx.hash)),
-          wallet: address,
+          wallet: connectedAddress,
           contractAddress: process.env.NEXT_PUBLIC_DONATION_TRACKER_ADDRESS || process.env.NEXT_PUBLIC_PROOF_ADDRESS || undefined,
         }),
       });
@@ -91,7 +104,7 @@ export default function DonationForm({
       }
 
       setSaved(true);
-      setStatus({ type: "success", message: `Donation confirmed. Transaction: ${tx.hash}` });
+      setStatus({ type: "success", message: `Donation confirmed on Sepolia. Transaction: ${tx.hash}` });
       onDonationSuccess?.();
     } catch (err) {
       setStatus({ type: "error", message: String(err) });
@@ -101,10 +114,10 @@ export default function DonationForm({
   };
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white/90 p-8 shadow-lg shadow-slate-200/20 backdrop-blur-sm">
+    <div className="rounded-[2rem] border border-white/10 bg-slate-900/70 p-8 shadow-2xl shadow-slate-950/30 backdrop-blur-xl">
       <div className="mb-6">
-        <h2 className="text-xl font-semibold text-slate-900">Donate to the campaign</h2>
-        <p className="mt-2 text-sm text-slate-500">
+        <h2 className="text-xl font-semibold text-white">Donate to the campaign</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-300">
           Connect your wallet, confirm the donation in MetaMask, and make your support visible and verifiable to everyone.
         </p>
       </div>
@@ -112,25 +125,30 @@ export default function DonationForm({
       {!address && (
         <button
           onClick={handleConnect}
-          className="mb-4 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+          className="mb-4 rounded-full border border-cyan-400/40 bg-cyan-500/10 px-5 py-3 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-500/20"
         >
           Connect Wallet
         </button>
       )}
 
+      <div className="mb-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
+        <p className="font-medium text-slate-100">Donation receiver</p>
+        <p className="truncate text-slate-300">{donationAddress}</p>
+      </div>
+
       {address && (
-        <div className="mb-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
-          Connected wallet: <span className="font-semibold text-slate-900">{address}</span>
+        <div className="mb-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
+          Connected wallet: <span className="font-semibold text-white">{address}</span>
         </div>
       )}
 
       <form onSubmit={handleDonate} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700">Amount (ETH)</label>
+          <label className="block text-sm font-medium text-slate-300">Amount (ETH)</label>
           <input
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="mt-2 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-cyan-500 focus:outline-none"
+            className="mt-2 w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
             inputMode="decimal"
             placeholder="0.01"
           />
@@ -138,7 +156,7 @@ export default function DonationForm({
         <button
           type="submit"
           disabled={pending || !isWalletValid || !isAmountValid}
-          className="w-full rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:bg-slate-400"
+          className="w-full rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-300"
         >
           {pending ? "Processing donation..." : "Donate now"}
         </button>
@@ -146,16 +164,16 @@ export default function DonationForm({
           <p
             className={`text-sm ${
               status.type === "error"
-                ? "text-red-700"
+                ? "text-red-400"
                 : status.type === "success"
-                  ? "text-green-700"
-                  : "text-slate-700"
+                  ? "text-emerald-400"
+                  : "text-slate-300"
             }`}
           >
             {status.message}
           </p>
         )}
-        {saved && <p className="text-sm text-green-700">Donation recorded successfully.</p>}
+        {saved && <p className="text-sm text-emerald-400">Donation recorded successfully.</p>}
       </form>
     </div>
   );

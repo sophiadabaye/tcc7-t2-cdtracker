@@ -38,14 +38,14 @@ export default function WalletConnect({
       {address ? (
         <button
           onClick={handleDisconnect}
-          className="bg-red-600 text-white px-4 py-2 rounded"
+          className="rounded-full border border-red-400/30 bg-red-500/10 px-4 py-2 text-sm font-semibold text-red-200 transition hover:bg-red-500/20"
         >
           Disconnect ({address.slice(0, 6)}...)
         </button>
       ) : (
         <button
           onClick={handleConnect}
-          className="bg-black text-white px-4 py-2 rounded"
+          className="rounded-full border border-cyan-400/40 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-500/20"
         >
           Connect Wallet
         </button>
