@@ -92,7 +92,7 @@ Deloyment transaction hash:0x3e4099c8a402a3c85de414bc7c1a49ffa15e869abb5d7083e00
 
  ## Team Members
  Sophia Dabaye -- Project Manager
- Alex Ikem -- Blockchain Developer
+ Sophia Dabaye -- Blockchain Developer
  Adetola Oluwaseyifunmi Temitope -- Frontend Developer
  Adejumo Ibraheem Damilare -- Web3 Integration Developer
  Bibire Ibrahim Babatunde -- QA Engineer and Code Reviewer
