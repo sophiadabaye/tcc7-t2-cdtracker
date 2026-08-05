@@ -1,11 +1,5 @@
 import Link from "next/link";
 
-const links = [
-  { label: "How it works", href: "#how-it-works" },
-  { label: "Campaigns", href: "#campaigns" },
-  { label: "About", href: "#about" },
-];
-
 export default function Navbar() {
   return (
     <nav className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
@@ -22,12 +16,12 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <div className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
-          {links.map((link) => (
-            <Link key={link.label} href={link.href} className="transition hover:text-cyan-300">
-              {link.label}
-            </Link>
-          ))}
+        <div className="hidden items-center gap-4 text-sm text-slate-300 md:flex">
+          <Link href="/about" aria-label="About">
+            <button className="rounded-md bg-cyan-600 px-3 py-1 text-sm font-medium text-white hover:bg-cyan-500 transition">
+              About
+            </button>
+          </Link>
         </div>
       </div>
     </nav>
