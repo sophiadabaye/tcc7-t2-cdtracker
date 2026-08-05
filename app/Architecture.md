@@ -9,7 +9,7 @@ charity-donation tracker /
 |       |--- globals.css
 |
 |
-|----- compotnents/
+|----- components/
 |        |---Navbar.tsx
 |        |---WalletConnect.tsx
 |        |---DonationForm.tsx
