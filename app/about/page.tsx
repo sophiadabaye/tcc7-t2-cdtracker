@@ -1,100 +1,120 @@
 import Link from 'next/link';
 
-const tech = ['Next.js', 'Solidity Smart Contracts', 'MetaMask Wallet', 'Ethers.js', 'Ethereum'];
+const features = [
+  {
+    title: 'Secure Wallet Connection',
+    icon: (
+      <svg className="h-6 w-6 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 11c0 3-4 3-4 6h8c0-3-4-3-4-6z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'On-Chain Donation Tracking',
+    icon: (
+      <svg className="h-6 w-6 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7h18M3 12h18M3 17h18" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Real-Time Campaign Progress',
+    icon: (
+      <svg className="h-6 w-6 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3v18h18" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Transparent Donation History',
+    icon: (
+      <svg className="h-6 w-6 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Campaign Goal Tracking',
+    icon: (
+      <svg className="h-6 w-6 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 2l3 7h7l-5.5 4 2 7L12 17l-6.5 3 2-7L2 9h7z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Secure Admin Withdrawal',
+    icon: (
+      <svg className="h-6 w-6 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 11V3m0 0L8 7m4-4 4 4" />
+      </svg>
+    ),
+  },
+];
+
+const tech = ['Next.js', 'Solidity', 'Ethereum (Sepolia)', 'Ethers.js'];
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen py-16 px-6 bg-slate-900 text-slate-100">
+    <main className="min-h-screen py-20 px-6 bg-slate-900 text-slate-100">
       <div className="mx-auto max-w-4xl">
-        <header className="mb-8 text-center">
-          <h1 className="text-4xl font-bold tracking-tight">ABOUT IMPACTLEDGER</h1>
-          <p className="mt-3 text-slate-300">Building Trust Through Transparent Giving</p>
-        </header>
-
-        <section className="mb-8 rounded-lg bg-slate-800/60 p-6 shadow ring-1 ring-white/5">
-          <h2 className="text-2xl font-semibold mb-3">About Donation Tracker</h2>
-          <p className="text-slate-300 leading-relaxed">
-            ImpactLedger is a blockchain-powered donation platform that makes charitable giving
-            transparent, secure, and publicly verifiable. Every donation is permanently recorded on
-            the blockchain, allowing donors to verify contributions, track campaign progress, and
-            support meaningful causes with confidence.
+        <section className="mb-10 rounded-lg bg-slate-800/60 p-8 shadow ring-1 ring-white/5">
+          <h1 className="text-3xl font-semibold mb-3">About ImpactLedger</h1>
+          <p className="text-slate-300">
+            ImpactLedger is a decentralized application that brings transparency and
+            accountability to charitable fundraising. Every donation is securely recorded on the
+            Ethereum blockchain, allowing donors to verify their contributions and track campaign
+            progress in real time.
           </p>
         </section>
 
-        <hr className="my-6 border-slate-700" />
-
-        <section className="mb-8 rounded-lg bg-slate-800/60 p-6 shadow ring-1 ring-white/5">
-          <h3 className="text-2xl font-semibold mb-3">Our Mission</h3>
-          <p className="text-slate-300 leading-relaxed">
-            We believe transparency is the foundation of meaningful giving. Our mission is to
-            empower donors and organizations with a platform where every donation is visible,
-            verifiable, and accountable. By combining blockchain technology with an intuitive user
-            experience, ImpactLedger helps build trust in charitable fundraising.
+        <section className="mb-10 rounded-lg bg-slate-800/60 p-8 shadow ring-1 ring-white/5">
+          <h2 className="text-2xl font-semibold mb-3">Why ImpactLedger?</h2>
+          <p className="text-slate-300">
+            Traditional fundraising platforms often provide limited visibility into how donations
+            are tracked. ImpactLedger solves this by creating a transparent, immutable, and
+            publicly verifiable record of every contribution.
           </p>
         </section>
 
-        <hr className="my-6 border-slate-700" />
+        <section className="mb-10">
+          <h3 className="text-2xl font-semibold mb-6">Key Features</h3>
 
-        <section className="mb-8 rounded-lg bg-slate-800/60 p-6 shadow ring-1 ring-white/5">
-          <h3 className="text-2xl font-semibold mb-3">How It Works</h3>
-          <ul className="list-inside list-disc space-y-2 text-slate-300">
-            <li>Connect your wallet securely.</li>
-            <li>Choose the campaign you want to support.</li>
-            <li>Confirm your donation through MetaMask.</li>
-            <li>Every transaction is permanently recorded on the blockchain.</li>
-            <li>Track campaign progress and donation activity in real time.</li>
-          </ul>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {features.map((f) => (
+              <div
+                key={f.title}
+                className="flex items-start gap-4 rounded-lg bg-slate-800/50 p-4 shadow-sm ring-1 ring-white/5"
+              >
+                <div className="shrink-0">{f.icon}</div>
+                <div>
+                  <p className="font-medium">{f.title}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
 
-        <hr className="my-6 border-slate-700" />
-
-        <section className="mb-8 rounded-lg bg-slate-800/60 p-6 shadow ring-1 ring-white/5">
-          <h3 className="text-2xl font-semibold mb-3">Built with Web3</h3>
+        <section className="mb-10 rounded-lg bg-slate-800/60 p-6 shadow ring-1 ring-white/5">
+          <h4 className="text-xl font-semibold mb-4">Technology Stack</h4>
           <div className="flex flex-wrap gap-2">
             {tech.map((t) => (
-              <span key={t} className="rounded-md bg-slate-700/60 px-3 py-1 text-sm font-medium">
+              <span
+                key={t}
+                className="rounded-md bg-slate-700/60 px-3 py-1 text-sm font-medium text-slate-100"
+              >
                 {t}
               </span>
             ))}
           </div>
         </section>
 
-        <hr className="my-6 border-slate-700" />
-
-        <section className="mb-8 rounded-lg bg-slate-800/60 p-6 shadow ring-1 ring-white/5">
-          <h3 className="text-2xl font-semibold mb-3">Why Blockchain?</h3>
-          <p className="text-slate-300 leading-relaxed">
-            Traditional fundraising platforms rely on centralized systems where donors have limited
-            visibility into how donations are managed. ImpactLedger uses blockchain technology to
-            create an immutable and publicly verifiable record of every donation, increasing
-            transparency, accountability, and trust between organizations and supporters.
-          </p>
-        </section>
-
-        <hr className="my-6 border-slate-700" />
-
-        <section className="mb-8 rounded-lg bg-slate-800/60 p-6 shadow ring-1 ring-white/5">
-          <h3 className="text-2xl font-semibold mb-3">Looking Ahead</h3>
-          <ul className="list-inside list-disc space-y-2 text-slate-300">
-            <li>Multiple Campaign Support</li>
-            <li>Verified Organizations</li>
-            <li>Donation History</li>
-            <li>Campaign Analytics</li>
-            <li>Digital Donation Receipts</li>
-            <li>Impact Reporting</li>
-          </ul>
-        </section>
-
-        <hr className="my-6 border-slate-700" />
-
-        <section className="mb-12 text-center">
-          <p className="mb-4 text-slate-300">Every Donation Deserves Transparency</p>
+        <div className="text-center">
           <Link href="/">
             <button className="mx-auto rounded-md bg-cyan-600 px-6 py-3 text-sm font-semibold text-white hover:bg-cyan-500 transition">
-              Donate Now
+              Start Donating
             </button>
           </Link>
-        </section>
+        </div>
       </div>
     </main>
   );
