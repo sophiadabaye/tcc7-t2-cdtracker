@@ -49,11 +49,11 @@ export default function DonationForm({
     }
   };
 
-  const donationAddress =
-    process.env.NEXT_PUBLIC_DONATION_ADDRESS ||
+  const contractAddress =
     process.env.NEXT_PUBLIC_DONATION_TRACKER_ADDRESS ||
-    process.env.NEXT_PUBLIC_PROOF_ADDRESS ||
-    "Not configured";
+    process.env.NEXT_PUBLIC_PROOF_ADDRESS;
+
+  const donationAddress = contractAddress || "Not configured";
 
   const handleDonate = async (e: React.FormEvent) => {
     e.preventDefault();
