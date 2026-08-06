@@ -44,9 +44,9 @@ CAMPAIGN_GOAL_ETH=50
 
 What each variable does:
   .PRIVATE_KEY:The private key of the wallet used to deploy the contract.
-  .SEPOLIA_RPC_URL:The RPC endpoint for the Sepolia Ethereum test network(from Alchemy or Infura )
+  .ALCHEMY_RPC_URL:The RPC endpoint for the Sepolia Ethereum test network(from Alchemy or Infura )
   .OWNER_ADDRESS:The wallet address that will act as the contract administrator
-  .CAMPAING_GOAL_ETH: The crowdfunding goal, set to 50ETH
+  .CAMPAIGN_GOAL_ETH: The crowdfunding goal, set to 50ETH
   *IMPORTANT:*Never commit the `.env`file to github because it contains sensitive information
 
 **RUNNING LOCALLY THE PROJECT**
@@ -64,7 +64,7 @@ What each variable does:
 
  ## USAGE
 COMPLIE THE SMART CONTRACRS 
-compile the contracts to check for errors:
+complie the contracts to check for errors:
 ```bash
    forge build
 ```
@@ -81,9 +81,10 @@ You can use Anvil to start a local Ethereum blockchain:
 ```bash
 anvil
 ```
-In another terminal, interact with or deploythe contracts using `forge` or `cast`.
+In another terminal, interact with or deploy the contracts using `forge` or `cast`.
 
-
+## Contract Address:0x928995c900e35cb8DE4a68a06d9a4c1E9CbcF187
+## Deloyment transaction hash:0x3e4099c8a402a3c85de414bc7c1a49ffa15e869abb5d7083e008d8ef50295e5e
 
 DEPLOYMENT
 After configuring the `,env` file with your private key amd sepolia RPC URL, deploy contracts to the sepolia test network using the the project deployment script.
