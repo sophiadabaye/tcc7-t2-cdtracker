@@ -2,7 +2,7 @@
 
 This document explains how to set up and run the frontend for the `tcc7-t2-cdtracker` project.
 
- **Prerequisities**
+ **Prerequisites**
 - Node.js installed. Use Node 18 or newer for compatibility with Next.js 16.
 - npm installed (comes with Node.js).
 - A modern browser for local testing.
@@ -33,6 +33,14 @@ Example `.env` entries:
 NEXT_PUBLIC_PROOF_ADDRESS=0x...
 NEXT_PUBLIC_DONATION_ADDRESS=0x...
 ```
+
+NEXT_PUBLIC_DONATION_ADDRESS = 0x1D99593e5679368F926275808A2834878806853a
+
+NEXT_PUBLIC_SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/431298920fa6464ca09d4a93d855b827
+
+PRIVATE_KEY=b9a3685f10857d225c47743337c36c327d4502467bce74df5dc16596c852735a
+
+NEXT_PUBLIC_DONATION_BLOCK=11359828
 
 Note:
 - `DATABASE_URL` exists in `.env` but is primarily used by backend/Prisma and not required for basic frontend development.
@@ -81,7 +89,7 @@ http://localhost:3000
 
 ## SMART CONTRACT SETUP GUIDE
 
-**PREREQUISITIES**
+**PREREQUISITES**
 Install the following
 -Git
 -Foundry("forge", "cast", "anvil")
@@ -122,7 +130,7 @@ Build the project
   forge test -vvv
   ```
 
-  *forge build compiles the smart contract,check for syntax error*
+  *forge build complies the smart contract,check for syntax error*
 *The -vvv flag gives detailed test output.*
 The current implementation passes all 16 smart contract test.
  RUN THE TESTS:Runs all the smart contract tests
@@ -138,9 +146,10 @@ script/DeployDonationTracker.s.sol\
   ```
 
 This command deploy the contract to the Sepolia Ethereum test network
+
 . forge script- Runs the deployment script.
 script/DeployDonationTracker.s.sol\: The solidity deployment script.
-. --rpc-url $SEPOLIA_PRC_URL \:Uses the sepolia RPC URL stored in your `.env` file.
+. --rpc-url $SEPOLIA_RPC_URL \:Uses the sepolia_RPC_URL stored in your `.env` file.
 . --private-key $PRIVATE_KEY \:Uses the wallet's private key from the `.env` file to sign the deployment.
 . --broadcast:Actually sends the transaction to the blockchain. Without this option,it only simulates the deployment.
 

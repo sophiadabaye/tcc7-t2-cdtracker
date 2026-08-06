@@ -5,11 +5,11 @@ charity-donation tracker /
 |---- app/
 |       |--- page.tsx
 |       |--- favicon.ico
-|       |--- layout.tsk
-|       |--- global.css
+|       |--- layout.tsx
+|       |--- globals.css
 |
 |
-|----- compenents/
+|----- compotnents/
 |        |---Navbar.tsx
 |        |---WalletConnect.tsx
 |        |---DonationForm.tsx
@@ -26,7 +26,9 @@ charity-donation tracker /
 |----- public
 |----- package.json
 |----- README.md
+|----- image/
+|        |-----donation tracker.jpeg
 |----- next.config.js
-```'
+````
 
 

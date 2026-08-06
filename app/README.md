@@ -50,7 +50,7 @@ What each variable does:
   *IMPORTANT:*Never commit the `.env`file to github because it contains sensitive information
 
 **RUNNING LOCALLY THE PROJECT**
-.Compile the contracts:
+.Complie the contracts:
 
 ```bash
   forge build 
@@ -63,7 +63,7 @@ What each variable does:
 *The -vvv flag gives detailed test output. According to the setup,you should see 16 passing tests if everything is configured correctly**
 
  ## USAGE
-COMPILE THE SMART CONTRACRS 
+COMPLIE THE SMART CONTRACRS 
 compile the contracts to check for errors:
 ```bash
    forge build
@@ -83,11 +83,14 @@ anvil
 ```
 In another terminal, interact with or deploythe contracts using `forge` or `cast`.
 
+
+
 DEPLOYMENT
 After configuring the `,env` file with your private key amd sepolia RPC URL, deploy contracts to the sepolia test network using the the project deployment script.
+
  ## Team Members
  Sophia Dabaye -- Project Manager
- Alex Ikem -- Blockchain Developer
+ Sophia Dabaye -- Blockchain Developer
  Adetola Oluwaseyifunmi Temitope -- Frontend Developer
  Adejumo Ibraheem Damilare -- Web3 Integration Developer
  Bibire Ibrahim Babatunde -- QA Engineer and Code Reviewer
