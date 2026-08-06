@@ -27,20 +27,6 @@ Important frontend environment variables:
 - `NEXT_PUBLIC_DONATION_TRACKER_ADDRESS` – Optional contract address used by `components/DonationForm.tsx` and `lib/contract.ts` to store proof hashes on chain.
 - `NEXT_PUBLIC_DONATION_ADDRESS` – Default charity address used in `components/DonationForm.tsx`.
 
-Example `.env` entries:
-
-```env
-NEXT_PUBLIC_PROOF_ADDRESS=0x...
-NEXT_PUBLIC_DONATION_ADDRESS=0x...
-```
-
-NEXT_PUBLIC_DONATION_ADDRESS = 0x1D99593e5679368F926275808A2834878806853a
-
-NEXT_PUBLIC_SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/431298920fa6464ca09d4a93d855b827
-
-PRIVATE_KEY=b9a3685f10857d225c47743337c36c327d4502467bce74df5dc16596c852735a
-
-NEXT_PUBLIC_DONATION_BLOCK=11359828
 
 Note:
 - `DATABASE_URL` exists in `.env` but is primarily used by backend/Prisma and not required for basic frontend development.
@@ -105,18 +91,12 @@ anvil--version
 Clone the repository and navigate to the smart contract directory:
 `git clone tcc7-t2-cdtracker`
 
-NOTE: This project is based on a foundry templates repository, so the required dependecies are aready inccluded.
+NOTE: This project is based on a foundry templates repository, so the required dependencies are aready included.
 
 **ENVIRONMENT VARIABLESE**
 Create a ".env" file in the "contract" directory with the 
 following variables:
 
-```bash
-PRIVATE_KEY=your_wallet_private_key
-SEPOLIA_PRC_URL=your_alchemy_or_infura_url
-OWNER_ADDRESS=admin_wallet_address
-CAMPAIGN_GOAL_ETH=50
-```
 NOTE: Never commit your`.env`file or expose your private key. Ensure `.env` file is included in the .gitignore.
 
 Build the project
@@ -140,7 +120,7 @@ Deploy the contract using the deployment script:
 ```bash
 forge script 
 script/DeployDonationTracker.s.sol\
-     --rpc-url $SEPOLIA_PRC_URL \
+     --rpc-url $ALCHEMY_RPC_URL \
      --private-key $PRIVATE_KEY \
      --broadcast 
   ```
@@ -149,7 +129,7 @@ This command deploy the contract to the Sepolia Ethereum test network
 
 . forge script- Runs the deployment script.
 script/DeployDonationTracker.s.sol\: The solidity deployment script.
-. --rpc-url $SEPOLIA_RPC_URL \:Uses the sepolia_RPC_URL stored in your `.env` file.
+. --rpc-url $ALCHEMY_RPC_URL \:Uses the ALCHEMY_RPC_URL stored in your `.env` file.
 . --private-key $PRIVATE_KEY \:Uses the wallet's private key from the `.env` file to sign the deployment.
 . --broadcast:Actually sends the transaction to the blockchain. Without this option,it only simulates the deployment.
 

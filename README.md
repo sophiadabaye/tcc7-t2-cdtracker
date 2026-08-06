@@ -86,8 +86,8 @@ In another terminal, interact with or deploythe contracts using `forge` or `cast
 DEPLOYMENT
 After configuring the `,env` file with your private key amd sepolia RPC URL, deploy contracts to the sepolia test network using the the project deployment script.
 
-Contract Address:0x928995c900e35cb8DE4a68a06d9a4c1E9CbcF187
-Deloyment transaction hash:0x3e4099c8a402a3c85de414bc7c1a49ffa15e869abb5d7083e008d8ef50295e5e
+## Contract Address:0x928995c900e35cb8DE4a68a06d9a4c1E9CbcF187
+## Deloyment transaction hash:0x3e4099c8a402a3c85de414bc7c1a49ffa15e869abb5d7083e008d8ef50295e5e
 
 
  ## Team Members
