@@ -26,8 +26,6 @@ charity-donation tracker /
 |----- public
 |----- package.json
 |----- README.md
-|----- image/
-|        |-----donation tracker.jpeg
 |----- next.config.js
 ````
 
