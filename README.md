@@ -92,7 +92,7 @@ After configuring the `,env` file with your private key amd sepolia RPC URL, dep
 
  ## Team Members
  Sophia Dabaye -- Project Manager
- Alex Ikem -- Blockchain Developer
+ Sophia Dabaye -- Blockchain Developer
  Adetola Oluwaseyifunmi Temitope -- Frontend Developer
  Adejumo Ibraheem Damilare -- Web3 Integration Developer
  Bibire Ibrahim Babatunde -- QA Engineer and Code Reviewer

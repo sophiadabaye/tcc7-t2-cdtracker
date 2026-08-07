@@ -27,6 +27,15 @@ Important frontend environment variables:
 - `NEXT_PUBLIC_DONATION_TRACKER_ADDRESS` – Optional contract address used by `components/DonationForm.tsx` and `lib/contract.ts` to store proof hashes on chain.
 - `NEXT_PUBLIC_DONATION_ADDRESS` – Default charity address used in `components/DonationForm.tsx`.
 
+<<<<<<< ours
+=======
+Example `.env` entries:
+
+```env
+NEXT_PUBLIC_PROOF_ADDRESS=0x...
+NEXT_PUBLIC_DONATION_ADDRESS=0x...
+```
+>>>>>>> theirs
 
 Note:
 - `DATABASE_URL` exists in `.env` but is primarily used by backend/Prisma and not required for basic frontend development.
