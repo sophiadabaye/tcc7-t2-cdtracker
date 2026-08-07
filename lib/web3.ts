@@ -1,64 +1,44 @@
+
+"use client"
+
 import { ethers } from "ethers";
 
-const SEPOLIA_CHAIN_ID = 11155111;
-const SEPOLIA_CHAIN_ID_HEX = "0xaa36a7";
-
-const getEthereum = () => {
-  if (typeof window === "undefined" || !window.ethereum) {
-    throw new Error("MetaMask is not installed");
+const SEPOLIA_CHAIN_ID = "0xaa36a7"
+export async function getProvider() {
+  if (typeof window === "undefined") {
+    throw new Error("window is not available");
   }
-
-  return window.ethereum as typeof window.ethereum & {
-    request?: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
-  };
-};
-
-export const getBrowserProvider = async () => {
-  const ethereum = getEthereum();
-  const provider = new ethers.BrowserProvider(ethereum);
-
-  const network = await provider.getNetwork();
-  if (Number(network.chainId) !== SEPOLIA_CHAIN_ID) {
-    try {
-      await ethereum.request?.({
-        method: "wallet_switchEthereumChain",
-        params: [{ chainId: SEPOLIA_CHAIN_ID_HEX }],
-      });
-    } catch (switchError: unknown) {
-      const code = typeof switchError === "object" && switchError !== null && "code" in switchError ? (switchError as { code?: number }).code : undefined;
-
-      if (code === 4902) {
-        await ethereum.request?.({
-          method: "wallet_addEthereumChain",
-          params: [
-            {
-              chainId: SEPOLIA_CHAIN_ID_HEX,
-              chainName: "Sepolia",
-              nativeCurrency: { name: "Sepolia Ether", symbol: "ETH", decimals: 18 },
-              rpcUrls: [
-                process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL ||
-                  process.env.ETHEREUM_RPC_URL ||
-                  process.env.SEPOLIA_RPC_URL ||
-                  "https://ethereum-sepolia-rpc.publicnode.com",
-              ],
-              blockExplorerUrls: ["https://sepolia.etherscan.io"],
-            },
-          ],
-        });
-      } else {
-        throw switchError;
-      }
-    }
+  if (!window.ethereum) {
+    throw new Error("Metamask is not installed");
   }
+  return new ethers.BrowserProvider(window.ethereum);
 
-  return provider;
-};
+}
 
-export const connectWallet = async () => {
-  const provider = await getBrowserProvider();
-  const accounts = await provider.send("eth_requestAccounts", []);
+export async function getSigner() {
+  const provider = await getProvider();
+  const accounts = await provider.send("eth_accounts", []);
+  if (accounts.length === 0) {
+    throw new Error("wallet not connected");
+  }
+  return await provider.getSigner();
+}
+
+export async function connectWallet() {
+  const provider = await getProvider();
+
+  if (typeof window === "undefined") {
+    throw new Error("window is not available");
+  }
+  if (!window.ethereum) {
+    throw new Error("Metamask is not installed");
+  }
+  await window.ethereum.request({
+    method: "wallet_switchEthereumChain",
+    params: [{ chainId: SEPOLIA_CHAIN_ID }],
+  });
   const signer = await provider.getSigner();
-  const address = ethers.getAddress(accounts[0]);
-
-  return { provider, signer, address };
-};
+  return {
+    provider, signer, address: await signer.getAddress(),
+  }
+}

@@ -1,19 +1,35 @@
-import { ethers, type Signer } from "ethers";
-import DonationTrackerABI from "../contracts/out/DonationTracker.sol/DonationTracker.json";
-import { getBrowserProvider } from "./web3";
+"use client";
 
-export const getDonationTrackerContract = async (signer?: Signer) => {
-    if (typeof window === "undefined") {
-        throw new Error("Must be used in browser");
-    }
+import { ethers } from "ethers";
+import { getSigner, getProvider } from "@/lib/web3";
 
-    const provider = await getBrowserProvider();
-    const activeSigner = signer ?? (await provider.getSigner().catch(() => null));
 
-    const contractAddress = process.env.NEXT_PUBLIC_DONATION_TRACKER_ADDRESS || process.env.NEXT_PUBLIC_PROOF_ADDRESS;
-    if (!contractAddress) {
-        throw new Error("Donation tracker contract address not set in .env");
-    }
+import DonationTrackerArtifacts from '@/contracts/out/DonationTracker.sol/DonationTracker.json';
 
-    return new ethers.Contract(contractAddress, DonationTrackerABI.abi, activeSigner ?? provider);
+
+const contractAddress = process.env.NEXT_PUBLIC_DONATION_ADDRESS!;
+const SEPOLIA_CHAIN_ID = 11155111;
+const provider = new ethers.JsonRpcProvider(process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL);
+
+//Read-only Contract
+export function getDonationReadContract() {
+    return new ethers.Contract(
+        process.env.NEXT_PUBLIC_DONATION_ADDRESS!,
+        DonationTrackerArtifacts.abi,
+        provider
+    );
 };
+
+//write contract
+export async function getDonationWriteContract() {
+    const signer = await getSigner();
+    const network = await signer.provider!.getNetwork();
+    if (Number(network.chainId) !== SEPOLIA_CHAIN_ID) {
+        throw new Error('Please switch to Metamask to sepolia');
+    }
+    return new ethers.Contract(
+        contractAddress,
+        DonationTrackerArtifacts.abi,
+        signer
+    );
+}

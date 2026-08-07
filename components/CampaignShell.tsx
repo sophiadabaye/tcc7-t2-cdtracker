@@ -1,113 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { ethers } from "ethers";
 import WalletConnect from "@/components/WalletConnect";
 import DonationForm from "@/components/DonationForm";
 import DonationHistory from "@/components/DonationHistory";
 import CampaignProgress from "@/components/CampaignProgress";
 import CampaignStats from "@/components/CampaignStats";
-import { getDonationTrackerContract } from "@/lib/contract";
 
-type PaymentRecord = {
-  id: string;
-  amount: number;
-  reference: string;
-  hashProof: string | null;
-  createdAt: string;
-};
 
-type DonationRecord = {
-  donor: string;
-  amount: number;
-  timestamp: number;
-};
-
-type CampaignShellProps = {
-  showHistory?: boolean;
-};
-
-export default function CampaignShell({ showHistory = true }: CampaignShellProps) {
-  const [address, setAddress] = useState("");
-  const [payments, setPayments] = useState<PaymentRecord[]>([]);
-  const [contractDonations, setContractDonations] = useState<DonationRecord[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [campaignGoal, setCampaignGoal] = useState(0);
-  const [totalRaised, setTotalRaised] = useState(0);
-  const [donorCount, setDonorCount] = useState(0);
-
-  const loadPayments = async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const res = await fetch("/api/payments");
-      if (!res.ok) throw new Error("Unable to load donations");
-      const data = await res.json();
-      setPayments(data || []);
-    } catch (err) {
-      setError(String(err));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const loadCampaignMetrics = async () => {
-    try {
-      const contract = await getDonationTrackerContract();
-      const [goal, raised, donors] = await Promise.all([
-        contract.getGoal(),
-        contract.getTotalRaised(),
-        contract.getDonorCount(),
-      ]);
-
-      setCampaignGoal(Number(ethers.formatEther(goal)));
-      setTotalRaised(Number(ethers.formatEther(raised)));
-      setDonorCount(Number(donors));
-    } catch (err) {
-      console.error("Unable to load campaign metrics", err);
-    }
-  };
-
-  const loadContractDonations = async () => {
-    try {
-      const contract = await getDonationTrackerContract();
-      const history = await contract.getDonationHistory();
-      setContractDonations(
-        history.map((item: any) => ({
-          donor: item.donor,
-          amount: Number(ethers.formatEther(item.amount)),
-          timestamp: Number(item.timestamp),
-        }))
-      );
-    } catch (err) {
-      console.error("Unable to load contract donation history", err);
-    }
-  };
-
-  useEffect(() => {
-    void loadPayments();
-    void loadCampaignMetrics();
-    void loadContractDonations();
-
-    const interval = window.setInterval(() => {
-      void loadPayments();
-      void loadCampaignMetrics();
-      void loadContractDonations();
-    }, 15000);
-
-    return () => window.clearInterval(interval);
-  }, []);
-
-  const displayedTotalRaised = totalRaised;
-  const displayedDonorCount = donorCount;
-  const displayedDonationCount = contractDonations.length;
-
-  const handleDonationSuccess = async () => {
-    await loadPayments();
-    await loadCampaignMetrics();
-    await loadContractDonations();
-  };
+export default function CampaignShell() {
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.15),_transparent_35%),linear-gradient(135deg,_#020617_0%,_#0f172a_40%,_#111827_100%)] px-4 py-8 text-white sm:px-6 lg:px-8">
@@ -122,21 +22,17 @@ export default function CampaignShell({ showHistory = true }: CampaignShellProps
               Every contribution is visible, verifiable, and tied to a transparent record of progress.
             </p>
           </div>
-          <WalletConnect address={address} onConnect={setAddress} onDisconnect={() => setAddress("")} />
+          <WalletConnect  />
         </div>
 
         <div className="grid gap-8 xl:grid-cols-[1.25fr_0.85fr]">
           <div className="space-y-6">
-            <CampaignProgress totalRaised={displayedTotalRaised} goal={campaignGoal || 50} />
-            <CampaignStats totalRaised={displayedTotalRaised} donorCount={displayedDonorCount} paymentCount={displayedDonationCount} />
-            <DonationForm
-              address={address}
-              onWalletConnected={setAddress}
-              onDonationSuccess={handleDonationSuccess}
-            />
+            <CampaignProgress  />
+            <CampaignStats />
+            <DonationForm/>
           </div>
 
-          {showHistory && (
+          
             <div className="space-y-6">
               <div className="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/30 backdrop-blur-xl">
                 <h2 className="text-lg font-semibold text-white">Campaign overview</h2>
@@ -148,9 +44,9 @@ export default function CampaignShell({ showHistory = true }: CampaignShellProps
                   <p className="mt-1 text-cyan-100/90">Every action is recorded with a public proof trail for accountability.</p>
                 </div>
               </div>
-              <DonationHistory donations={contractDonations} loading={loading} error={error} />
+              <DonationHistory/>
             </div>
-          )}
+
         </div>
       </div>
     </div>
