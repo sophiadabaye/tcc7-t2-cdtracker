@@ -1,38 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+### Project Name
 
-## Getting Started
+**Charity Donation Tracker**
 
-First, run the development server:
+### Project Description
+
+**Charity Donation Tracker** is a decentralized application (DApp) that promotes transparency in charitable giving by recording transactions on the Ethereum Sepolia test network. Users can connect their wallets, donate Sepolia ETH, view the total amount raised, track the campaign’s progress and see the donation history. The application also allows the administrator to securely withdraw funds while maintaining transparency through on-chain records.
+
+## Features
+ 1. User registration and login:This includes the user account, a secure login and password reset
+ 2. Donor profile management:This view users personal information,donation history and shows donation receipt
+ 3. Campaign management: it creates donation campaigns,sets fundraising goals,add campaign description and images
+ 4. Donation tracking: Record all donation, it tracks donation by donor,campaign or date,it also monitor fundraising process.
+
+ ## installation
+Software needed for the smart contract
+.Foundry(forge, cast, anvil):the toolkit for developing,testing,and deploying solidity smart contracts
+.Git:for cloning and managing the projects source code
+
+**AFTER CLONING THE REPOSITORY**
+.Navigate into the contract folder
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+  cd contracts
+  ```
+.Install the project dependencies
+```bash
+  forge install
+```
+.Complie the smart contracts
+```bash
+  forge build
+  ```
+
+**ENVIRONMENT VARIABLES**
+create a file named .env inside the contracts folder.
+*Add the following*
+```bash
+PRIVATE_KEY=your_wallet_private_key
+SEPOLIA_PRC_URL=your_alchemy_or_infura_url
+OWNER_ADDRESS=admin_wallet_address
+CAMPAIGN_GOAL_ETH=50
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+What each variable does:
+  .PRIVATE_KEY:The private key of the wallet used to deploy the contract.
+  .SEPOLIA_RPC_URL:The RPC endpoint for the Sepolia Ethereum test network(from Alchemy or Infura )
+  .OWNER_ADDRESS:The wallet address that will act as the contract administrator
+  .CAMPAING_GOAL_ETH: The crowdfunding goal, set to 50ETH
+  *IMPORTANT:*Never commit the `.env`file to github because it contains sensitive information
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**RUNNING LOCALLY THE PROJECT**
+.Compile the contracts:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+  forge build 
+   ```
+.Run the tests :
+```bash
+  forge test -vvv
+  ```
+*forge build compiles the smart contract,check for syntax error*
+*The -vvv flag gives detailed test output. According to the setup,you should see 16 passing tests if everything is configured correctly**
 
-## Learn More
+ ## USAGE
+COMPILE THE SMART CONTRACRS 
+compile the contracts to check for errors:
+```bash
+   forge build
+```
 
-To learn more about Next.js, take a look at the following resources:
+RUN THE TEST SUITE
+Run all smart contract tests:
+```bash
+   forge test -vvv
+```
+Expected results: all 16 tests should pass.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+LOCAL DEVELOPMENT
+You can use Anvil to start a local Ethereum blockchain:
+```bash
+anvil
+```
+In another terminal, interact with or deploythe contracts using `forge` or `cast`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+DEPLOYMENT
+After configuring the `,env` file with your private key amd sepolia RPC URL, deploy contracts to the sepolia test network using the the project deployment script.
 
-## Deploy on Vercel
+## Contract Address:0x928995c900e35cb8DE4a68a06d9a4c1E9CbcF187
+## Deloyment transaction hash:0x3e4099c8a402a3c85de414bc7c1a49ffa15e869abb5d7083e008d8ef50295e5e
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ ## Team Members
+ Sophia Dabaye -- Project Manager
+ Sophia Dabaye -- Blockchain Developer
+ Adetola Oluwaseyifunmi Temitope -- Frontend Developer
+ Adejumo Ibraheem Damilare -- Web3 Integration Developer
+ Bibire Ibrahim Babatunde -- QA Engineer and Code Reviewer
+ Coker Deborah -- Documentation Lead
 
-This is a capstone project for team 2
+ ## Repository link
+  https://github.com/sophiadabaye/tcc7-t2-cdtracker.git
