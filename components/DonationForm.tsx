@@ -1,117 +1,101 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { connectWallet } from "@/lib/web3";
 import { ethers } from "ethers";
-import { getDonationTrackerContract } from "@/lib/contract";
+import { getDonationWriteContract } from "@/lib/contract";
 
-type DonationFormProps = {
-  address?: string;
-  onWalletConnected?: (address: string) => void;
-  onDonationSuccess?: () => void;
-};
 
-type StatusState = {
-  type: "idle" | "info" | "success" | "error";
-  message: string;
-};
+export default function DonationForm() {
+  const [walletAddress, setWalletAddress] = useState("");
+  const [amount, setAmount] = useState("");
+  const [withdrawAmount, setWithdrawAmount] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
+  const [withdrawLoading, setWithdrawLoading] = useState(false);
+  const [withdrawStatus, setWithdrawStatus] = useState("");
+  const [txHash, setTxHash] = useState('');
 
-export default function DonationForm({
-  address: externalAddress = "",
-  onWalletConnected,
-  onDonationSuccess,
-}: DonationFormProps) {
-  const [address, setAddress] = useState(externalAddress);
-  const [amount, setAmount] = useState("0.01");
-  const [status, setStatus] = useState<StatusState>({ type: "idle", message: "" });
+
+  const [connectedWallet, setConnectedWallet] = useState("");
   const [saved, setSaved] = useState(false);
-  const [pending, setPending] = useState(false);
 
-  useEffect(() => {
-    setAddress(externalAddress);
-  }, [externalAddress]);
 
-  const isAmountValid = useMemo(() => {
-    const parsed = Number(amount);
-    return amount.trim() !== "" && Number.isFinite(parsed) && parsed > 0;
-  }, [amount]);
-
-  const isWalletValid = useMemo(() => Boolean(address && ethers.isAddress(address)), [address]);
 
   const handleConnect = async () => {
     try {
-      const res = await connectWallet();
-      setAddress(res.address);
-      onWalletConnected?.(res.address);
-      setStatus({ type: "idle", message: "" });
-    } catch (e) {
-      setStatus({ type: "error", message: String(e) });
+      const {address} = await connectWallet();
+      setWalletAddress(address)
+      setConnectedWallet(address)
+    } catch (error) {
+      console.log(error);
+      alert('failed to connect to wallet');
     }
   };
 
-  const contractAddress =
-    process.env.NEXT_PUBLIC_DONATION_TRACKER_ADDRESS ||
-    process.env.NEXT_PUBLIC_PROOF_ADDRESS;
-
-  const donationAddress = contractAddress || "Not configured";
-
-  const handleDonate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSaved(false);
-
-    if (!isWalletValid) {
-      setStatus({ type: "error", message: "Connect a valid wallet address before donating." });
-      return;
-    }
-
-    if (!isAmountValid) {
-      setStatus({ type: "error", message: "Enter a donation amount greater than zero." });
-      return;
-    }
-
-    try {
-      setPending(true);
-      setStatus({ type: "info", message: "Connecting to your wallet and preparing the transaction..." });
-
-      const wallet = await connectWallet();
-      const connectedAddress = wallet.address;
-      setAddress(connectedAddress);
-      onWalletConnected?.(connectedAddress);
-
-      const contract = await getDonationTrackerContract(wallet.signer);
-      setStatus({ type: "info", message: "Please confirm the transaction in your wallet." });
-
-      const tx = await contract.donate({ value: ethers.parseEther(amount) });
-      setStatus({ type: "info", message: "Transaction submitted. Waiting for confirmation on Sepolia..." });
-
-      await tx.wait();
-
-      const response = await fetch("/api/payments", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          amount: Number(amount),
-          reference: tx.hash,
-          hashProof: ethers.keccak256(ethers.toUtf8Bytes(tx.hash)),
-          wallet: connectedAddress,
-          contractAddress: process.env.NEXT_PUBLIC_DONATION_TRACKER_ADDRESS || process.env.NEXT_PUBLIC_PROOF_ADDRESS || undefined,
-        }),
-      });
-
-      if (!response.ok) {
-        const payload = await response.json().catch(() => ({}));
-        throw new Error(payload.error || "Unable to record donation");
+  const handleDeposit = async () => {
+    try{
+      if (!amount || Number(amount) <= 0) {
+        alert("a valid ETH amount");
+        return;
       }
+      setLoading(true);
+      setStatus("Connecting to contract...");
 
-      setSaved(true);
-      setStatus({ type: "success", message: `Donation confirmed on Sepolia. Transaction: ${tx.hash}` });
-      onDonationSuccess?.();
-    } catch (err) {
-      setStatus({ type: "error", message: String(err) });
-    } finally {
-      setPending(false);
+      const contract = await getDonationWriteContract();
+      setStatus("Waiting for wallet confirmation...");
+
+      const tx = await contract.donate({
+        value: ethers.parseEther(amount),
+      });
+      setStatus("Transaction submitted...");
+
+      const receipt = await tx.wait();
+      setStatus("Deposit successful");
+      setTxHash(receipt.hash);
+      setAmount("");
+      } catch (error:any) {
+      console.error(error);
+      if (error.shortMessage){
+        setStatus(error.shortMessage);
+      } else {
+    setStatus("Transaction failed.");}
+  } finally {
+    setLoading(false);      
     }
-  };
+
+  }
+
+
+  const handleWithdraw = async () => {
+  try {
+    if (!withdrawAmount || Number(withdrawAmount) <= 0) {
+      alert("Enter a valid ETH amount");
+      return;
+    }
+    setWithdrawLoading(true);
+    setWithdrawStatus("Connecting to contract...");
+
+    const contract = await getDonationWriteContract();
+    setWithdrawStatus("Waiting for wallet confirmation...");
+
+    const tx = await contract.withdraw(ethers.parseEther(withdrawAmount));
+    setWithdrawStatus("Transaction submitted...");
+
+    await tx.wait();
+    setWithdrawStatus("Withdrawal successful");
+    setWithdrawAmount("");
+  } catch (error: any) {
+    console.error(error);
+    if (error.shortMessage) {
+      setWithdrawStatus(error.shortMessage);
+    } else {
+      setWithdrawStatus("Withdrawal failed.");
+    }
+  } finally {
+    setWithdrawLoading(false);
+  }
+};
 
   return (
     <div className="rounded-[2rem] border border-white/10 bg-slate-900/70 p-8 shadow-2xl shadow-slate-950/30 backdrop-blur-xl">
@@ -122,7 +106,7 @@ export default function DonationForm({
         </p>
       </div>
 
-      {!address && (
+      {!walletAddress && (
         <button
           onClick={handleConnect}
           className="mb-4 rounded-full border border-cyan-400/40 bg-cyan-500/10 px-5 py-3 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-500/20"
@@ -131,19 +115,14 @@ export default function DonationForm({
         </button>
       )}
 
-      <div className="mb-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
-        <p className="font-medium text-slate-100">Donation receiver</p>
-        <p className="truncate text-slate-300">{donationAddress}</p>
-      </div>
 
-      {address && (
+      {walletAddress && (
         <div className="mb-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
-          Connected wallet: <span className="font-semibold text-white">{address}</span>
+          Connected wallet: <span className="font-semibold text-white">{walletAddress}</span>
         </div>
       )}
 
-      <form onSubmit={handleDonate} className="space-y-4">
-        <div>
+        <div className="space-y-4">
           <label className="block text-sm font-medium text-slate-300">Amount (ETH)</label>
           <input
             value={amount}
@@ -151,30 +130,60 @@ export default function DonationForm({
             className="mt-2 w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
             inputMode="decimal"
             placeholder="0.01"
+            type="number"
+            step="0.0001"
+            min="0"
           />
         </div>
         <button
-          type="submit"
-          disabled={pending || !isWalletValid || !isAmountValid}
+          onClick={handleDeposit}
+          disabled={loading}
+          type="button"
           className="w-full rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-300"
         >
-          {pending ? "Processing donation..." : "Donate now"}
+          {loading ?  "Processing donation..." : "Donate now"}
         </button>
-        {status.message && (
-          <p
-            className={`text-sm ${
-              status.type === "error"
-                ? "text-red-400"
-                : status.type === "success"
-                  ? "text-emerald-400"
-                  : "text-slate-300"
-            }`}
-          >
-            {status.message}
-          </p>
-        )}
+        {status && <p className="text-sm text-white text-slate-700">{status} <span>
+          <a
+          href={`https://sepolia.etherscan.io/tx/${txHash}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        className="cursor-pointer underline text-blue-400 pl-8">{txHash.slice(0, 12)}</a></span></p>}
         {saved && <p className="text-sm text-emerald-400">Donation recorded successfully.</p>}
-      </form>
+
+
+
+      {/* withdrawal section */}
+
+      {(walletAddress === "0x928995c900e35cb8DE4a68a06d9a4c1E9CbcF187") && (
+
+        <div className="py-10">
+          <label className="block text-sm font-medium text-slate-700">Withdrawal Amount (ETH)</label>
+          <input
+          type="number"
+          step="0.0001"
+          min="0"
+          placeholder="0.01"
+            value={withdrawAmount}
+            onChange={(e) => setWithdrawAmount(e.target.value)}
+            className="mt-2 w-full rounded-2xl border border-slate-300 text-black bg-slate-50 px-4 py-3 focus:border-cyan-500 focus:outline-none"
+          />
+
+          <button
+          onClick={handleWithdraw}
+          disabled={withdrawLoading}
+          type="button"
+          className="w-full rounded-full bg-green-500 px-5 py-3 text-sm font-semibold text-slate-950 mt-6 transition hover:bg-green-300 disabled:bg-gray-400 disabled:text-white"
+        >
+         {loading ? "Withdrawing..." : "Withdraw"} 
+        </button>
+        {withdrawStatus && <p className="text-sm text-slate-700">{withdrawStatus}</p>}
+
+        </div>
+        
+      )
+    }
+
     </div>
   );
 }
