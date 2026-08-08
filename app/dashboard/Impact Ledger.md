@@ -12,12 +12,11 @@ We believe transparency is the foundation of meaningful giving. Our mission is t
 
 
 
-How It Works
+**How It Works**
 
 Making a transparent donation is simple.
 
 * Connect your wallet securely.
-* Choose the campaign you want to support.
 * Confirm your donation through MetaMask.
 * Every transaction is permanently recorded on the blockchain.
 * Track campaign progress and donation activity in real time.
@@ -47,7 +46,6 @@ ImpactLedger is designed to grow with the needs of donors and charitable organiz
 
 * Multiple Campaign Support
 * Verified Organizations
-* Donation History
 * Campaign Analytics
 * Digital Donation Receipts
 * Impact Reporting
