@@ -1,0 +1,93 @@
+Frontend Developer Setup Guide
+==============================
+
+This document explains how to set up and run the frontend for the `tcc7-t2-cdtracker` project.
+
+1. Prerequisites
+----------------
+- Node.js installed. Use Node 18 or newer for compatibility with Next.js 16.
+- npm installed (comes with Node.js).
+- A modern browser for local testing.
+- MetaMask or another injected Ethereum wallet if you want to test wallet connect and donations.
+
+2. Required dependencies
+------------------------
+The project uses the following main frontend dependencies:
+- `next` 16.1.6
+- `react` 19.2.3
+- `react-dom` 19.2.3
+- `ethers` 6.16.0
+- `@metamask/providers` 22.1.1
+- `tailwindcss` 3.4.4
+- `postcss` 8.5.6
+- `autoprefixer` 10.4.27
+- `typescript` 5
+- `eslint` 9
+
+3. Installation commands
+------------------------
+From the project root:
+
+```bash
+npm install
+```
+
+That installs all dependencies listed in `package.json`.
+
+4. Environment variables required
+---------------------------------
+Create a `.env` file in the project root if one does not already exist.
+
+Important frontend environment variables:
+- `NEXT_PUBLIC_DONATION_TRACKER_ADDRESS` – Optional DonationTracker contract address used by `components/DonationForm.tsx` and `lib/contract.ts` to interact with the donation tracker contract.
+- `NEXT_PUBLIC_DONATION_ADDRESS` – Default charity address used in `components/DonationForm.tsx`.
+
+Example `.env` entries:
+
+```env
+NEXT_PUBLIC_DONATION_TRACKER_ADDRESS=0x...
+NEXT_PUBLIC_DONATION_ADDRESS=0x...
+```
+
+Note:
+- `DATABASE_URL` exists in `.env` but is primarily used by backend/Prisma and not required for basic frontend development.
+
+5. How to run the project locally
+----------------------------------
+From the project root, start the development server:
+
+```bash
+npm run dev
+```
+
+The app will be available at:
+
+```text
+http://localhost:3000
+```
+
+6. Additional configuration needed before development
+-----------------------------------------------------
+- If you want Ethereum wallet functionality, install MetaMask in your browser.
+- If you want to connect to the DonationTracker contract, set `NEXT_PUBLIC_DONATION_TRACKER_ADDRESS` to the deployed contract address.
+- If you want a default charity address pre-filled in the donation form, set `NEXT_PUBLIC_DONATION_ADDRESS`.
+- Confirm that `contracts/out/DonationTracker.sol/DonationTracker.json` exists if you are interacting with the DonationTracker contract.
+
+Frontend file areas to modify
+-----------------------------
+- `app/page.tsx`
+- `app/dashboard/page.tsx`
+- `components/Navbar.tsx`
+- `components/ProtectedRoute.tsx`
+- `components/WalletConnect.tsx`
+- `components/DonationForm.tsx`
+- `app/globals.css`
+- `lib/web3.ts`
+- `lib/contract.ts`
+
+Notes for frontend developers
+-----------------------------
+- The app uses Next.js App Router under `app/`.
+- `components/DonationForm.tsx` uses `process.env.NEXT_PUBLIC_*` variables, so environment variables must be present before starting the dev server.
+- API calls from the frontend go to local Next.js routes such as `/api/payments`.
+- Use `npm run lint` to validate TypeScript and ESLint rules.

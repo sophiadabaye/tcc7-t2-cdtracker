@@ -1,19 +1,35 @@
+"use client";
+
 import { ethers } from "ethers";
-import ProofStorageABI from "../contracts/out/ProofStorage.sol/ProofStorage.json";
+import { getSigner, getProvider } from "@/lib/web3";
 
-export const getProofContract = async() => {
-    if(typeof window === "undefined") {
-        throw new Error("Must be used in browser");
-    }
-    if(!window.ethereum) {
-        throw new Error("MetaMask is not installed");
-    }
-    const provider = new ethers.BrowserProvider(window.ethereum);
-    const signer = await provider.getSigner();
 
-    const contractAddress = process.env.NEXT_PUBLIC_PROOF_ADDRESS;
-    if(!contractAddress) {
-        throw new Error("Contract address not set in .env");
-    }
-    return new ethers. Contract (contractAddress, ProofStorageABI.abi, signer);
+import DonationTrackerArtifacts from '@/contracts/out/DonationTracker.sol/DonationTracker.json';
+
+
+const contractAddress = process.env.NEXT_PUBLIC_DONATION_ADDRESS!;
+const SEPOLIA_CHAIN_ID = 11155111;
+const provider = new ethers.JsonRpcProvider(process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL);
+
+//Read-only Contract
+export function getDonationReadContract() {
+    return new ethers.Contract(
+        process.env.NEXT_PUBLIC_DONATION_ADDRESS!,
+        DonationTrackerArtifacts.abi,
+        provider
+    );
 };
+
+//write contract
+export async function getDonationWriteContract() {
+    const signer = await getSigner();
+    const network = await signer.provider!.getNetwork();
+    if (Number(network.chainId) !== SEPOLIA_CHAIN_ID) {
+        throw new Error('Please switch to Metamask to sepolia');
+    }
+    return new ethers.Contract(
+        contractAddress,
+        DonationTrackerArtifacts.abi,
+        signer
+    );
+}
