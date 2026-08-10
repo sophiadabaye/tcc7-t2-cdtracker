@@ -1,16 +1,48 @@
 ### Project Name
 
-**Charity Donation Tracker**
+**IMPACT LEDGER**
 
 ### Project Description
 
-**Charity Donation Tracker** is a decentralized application (DApp) that promotes transparency in charitable giving by recording transactions on the Ethereum Sepolia test network. Users can connect their wallets, donate Sepolia ETH, view the total amount raised, track the campaign’s progress and see the donation history. The application also allows the administrator to securely withdraw funds while maintaining transparency through on-chain records.
+**IMPACT LEDGER** is a decentralized application (DApp) that promotes transparency in charitable giving by recording transactions on the Ethereum Sepolia test network. Users can connect their wallets, donate Sepolia ETH, view the total amount raised, track the campaign’s progress and see the donation history. The application also allows the administrator to securely withdraw funds while maintaining transparency through on-chain records.
+
+**PURPOSE**: To ensure tranparent donation and donation tracking
 
 ## Features
  1. User registration and login:This includes the user account, a secure login and password reset
  2. Donor profile management:This view users personal information,donation history and shows donation receipt
  3. Campaign management: it creates donation campaigns,sets fundraising goals,add campaign description and images
  4. Donation tracking: Record all donation, it tracks donation by donor,campaign or date,it also monitor fundraising process.
+
+## KEY FEATURES
+
+ - Connect wallet
+ - Donate Sepolia ETH
+ - Campaign goal and progress
+ - Total amount raised
+ - Donation history
+ - Admin withdrawal
+ - On-chain transaction tracking
+
+**Smart Contract**
+   
+ - Contract name: "DonationTracker.sol"
+ - Contract address: 0x928995c900e35cb8DE4a68a06d9a4c1E9CbcF187
+ - Network: Sepolia
+ - Main functions
+ - Owner-only withdrawal
+ - Brief security/access-control details
+
+**Live Demo**
+   
+- Vercel deployment link: https://tcc7-t2-cdtracker-fjx1qmsmq-sophiaibinabo26-2456s-projects.vercel.app
+- Sepolia Etherscan contract link:
+
+**Testing**
+   
+ - Foundry testing
+ - 16 tests passing
+ - Unit, edge-case and fuzz testing
 
  ## installation
 Software needed for the smart contract
@@ -99,3 +131,5 @@ After configuring the `,env` file with your private key amd sepolia RPC URL, dep
 
  ## Repository link
   https://github.com/sophiadabaye/tcc7-t2-cdtracker.git
+
+
