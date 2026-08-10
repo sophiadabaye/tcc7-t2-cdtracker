@@ -4,7 +4,7 @@
 
 ### Project Description
 
-**IMPACT LEDGER** is a decentralized application (DApp) that promotes transparency in charitable giving by recording transactions on the Ethereum Sepolia test network. Users can connect their wallets, donate Sepolia ETH, view the total amount raised, track the campaign’s progress and see the donation history. The application also allows the administrator to securely withdraw funds while maintaining transparency through on-chain records.
+**IMPACT LEDGER** is a decentralized application (DApp) that promotes transparency in charitable giving by recording transactions on the Ethereum Sepolia test network. Users can connect their wallets, donate Sepolia ETH, view the total amount raised, track the campaign’s progress,  and see the donation history. Every donation is permanently recorded on the blockchain, allowing donors to verify contribution.The application also allows the administrator to securely withdraw funds while maintaining transparency through on-chain records.
 
 **PURPOSE**: To ensure tranparent donation and donation tracking
 
@@ -15,7 +15,6 @@
  4. Donation tracking: Record all donation, it tracks donation by donor,campaign or date,it also monitor fundraising process.
 
 ## KEY FEATURES
-
  - Connect wallet
  - Donate Sepolia ETH
  - Campaign goal and progress
@@ -39,10 +38,13 @@
 - Sepolia Etherscan contract link:
 
 **Testing**
-   
  - Foundry testing
  - 16 tests passing
  - Unit, edge-case and fuzz testing
+
+## Project Status 
+The DApp (Impact Ledger) is currently deployed and functional on the sepolia testnet.
+The impact ledger is an active project that can be further improved and expanded for broader use cases.
 
  ## installation
 Software needed for the smart contract
