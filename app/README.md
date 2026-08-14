@@ -1,16 +1,59 @@
 ### Project Name
 
-**Charity Donation Tracker**
+**IMPACT LEDGER**
 
 ### Project Description
 
-**Charity Donation Tracker** is a decentralized application (DApp) that promotes transparency in charitable giving by recording transactions on the Ethereum Sepolia test network. Users can connect their wallets, donate Sepolia ETH, view the total amount raised, track the campaign’s progress and see the donation history. The application also allows the administrator to securely withdraw funds while maintaining transparency through on-chain records.
+**IMPACT LEDGER** is a decentralized application (DApp) that promotes transparency in charitable giving by recording transactions on the Ethereum Sepolia test network. Users can connect their wallets, donate Sepolia ETH, view the total amount raised, track the campaign’s progress,  and see the donation history. Every donation is permanently recorded on the blockchain, allowing donors to verify contribution. The application also allows the administrator to securely withdraw funds while maintaining transparency through on-chain records.
+The mission of Impact Ledger is to empower donors and organizations with a platform where every donation is visible, verifiable, and accountable. It is built with Web3
+
+**It works by:**
+* Connect your wallet securely. 
+* Confirm your donation through MetaMask.
+* Every transaction is permanently recorded on the blockchain.
+* Track campaign progress and donation activity in real time.
+
+**PURPOSE**: To ensure tranparent donation and donation tracking
 
 ## Features
  1. User registration and login:This includes the user account, a secure login and password reset
  2. Donor profile management:This view users personal information,donation history and shows donation receipt
  3. Campaign management: it creates donation campaigns,sets fundraising goals,add campaign description and images
  4. Donation tracking: Record all donation, it tracks donation by donor,campaign or date,it also monitor fundraising process.
+
+## KEY FEATURES
+ - Connect wallet
+ - Donate Sepolia ETH
+ - Campaign goal and progress
+ - Total amount raised
+ - Donation history
+ - Admin withdrawal
+ - On-chain transaction tracking
+
+**Smart Contract**
+   
+ - Contract name: "DonationTracker.sol"
+ - Contract address: 0x928995c900e35cb8DE4a68a06d9a4c1E9CbcF187
+ - Network: Sepolia
+ - Main functions
+ - Owner-only withdrawal
+
+
+**Live Demo**
+   
+- Vercel deployment link: 
+```text
+https:/tcc7-t2-cdtracker-fjx1qmsmq-sophiaibinabo26-2456s-projects.vercel.app
+```
+
+**Testing**
+ - Foundry testing
+ - 16 tests passing
+ - Unit, edge-case and fuzz testing
+
+## Project Status 
+.The DApp (Impact Ledger) is currently deployed and functional on the sepolia testnet.
+.The impact ledger is an active project that can be further improved and expanded for broader use cases.
 
  ## installation
 Software needed for the smart contract
@@ -87,7 +130,7 @@ In another terminal, interact with or deploy the contracts using `forge` or `cas
 ## Deloyment transaction hash:0x3e4099c8a402a3c85de414bc7c1a49ffa15e869abb5d7083e008d8ef50295e5e
 
 DEPLOYMENT
-After configuring the `,env` file with your private key amd sepolia RPC URL, deploy contracts to the sepolia test network using the the project deployment script.
+After configuring the `.env` file with your private key amd sepolia RPC URL, deploy contracts to the sepolia test network using the the project deployment script.
 
  ## Team Members
  Sophia Dabaye -- Project Manager
@@ -99,3 +142,5 @@ After configuring the `,env` file with your private key amd sepolia RPC URL, dep
 
  ## Repository link
   https://github.com/sophiadabaye/tcc7-t2-cdtracker.git
+
+
